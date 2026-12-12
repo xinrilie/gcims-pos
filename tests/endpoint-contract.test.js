@@ -10,6 +10,12 @@ async function readAdminScript() {
   return (await Promise.all(files.map((name) => readFile(resolve(dir, name), 'utf8')))).join('\n');
 }
 
+async function readAdminRoutes() {
+  const dir = resolve('src/routes');
+  const files = (await readdir(dir)).filter((name) => name.startsWith('admin') && name.endsWith('.js')).sort();
+  return (await Promise.all(files.map((name) => readFile(resolve(dir, name), 'utf8')))).join('\n');
+}
+
 test('API routes in implementation match declared core paths', async () => {
   const root = resolve('src/routes');
   const [auth, pos, orders, payments, kds, procurement] = await Promise.all([
@@ -50,7 +56,7 @@ test('admin stocktake and procurement views are routed and permission guarded', 
 
 test('admin ledger export is permission guarded and matches current ledger filters', async () => {
   const [admin, html, js] = await Promise.all([
-    readFile(resolve('src/routes/admin.js'), 'utf8'),
+    readAdminRoutes(),
     readFile(resolve('public/admin.html'), 'utf8'),
     readAdminScript()
   ]);
