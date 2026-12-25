@@ -4,7 +4,7 @@
   "private": true,
   "description": "GCIMS - offline-first POS & inventory system for a single cafe outlet (Node.js, Fastify, SQLite).",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/xinrilie/iqbal-pedo.git" },
+  "repository": { "type": "git", "url": "https://github.com/xinrilie/gcims-pos.git" },
   "keywords": ["pos", "inventory", "sqlite", "fastify", "cafe", "umkm"],
   "type": "module",
   "engines": {
@@ -21,13 +21,13 @@
     "db:restore": "node scripts/restore-db.js"
   },
   "dependencies": {
-    "@fastify/cors": "^10.0.2",
+    "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.1",
-    "@fastify/jwt": "10.2.9",
-    "@fastify/rate-limit": "^10.2.1",
-    "bcryptjs": "^2.4.3",
-    "dotenv": "^16.4.7",
-    "fastify": "^5.12.9",
+    "@fastify/jwt": "10.2.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
     "sql.js": "^1.17.0",
     "zod": "4.6.7"
   },

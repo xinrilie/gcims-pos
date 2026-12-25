@@ -1,6 +1,6 @@
 # GCIMS POS & Inventory MVP
 
-[![CI](https://github.com/xinrilie/iqbal-pedo/actions/workflows/ci.yml/badge.svg)](https://github.com/xinrilie/iqbal-pedo/actions/workflows/ci.yml)
+[![CI](https://github.com/xinrilie/gcims-pos/actions/workflows/ci.yml/badge.svg)](https://github.com/xinrilie/gcims-pos/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/Node-%3E%3D22-brightgreen)](https://nodejs.org)
 
@@ -88,6 +88,22 @@ the database file, and never use it outside local testing.
 
 GitHub Actions runs `npm ci`, `npm run check`, and `npm test` on pushes and pull
 requests targeting `main`.
+
+## API overview
+
+All API routes live under `/api/v1` and use cookie-based JWT auth (except
+`POST /auth/login`, `POST /auth/pin`, and the payment webhook).
+
+| Area | Routes |
+| --- | --- |
+| Auth | `POST /auth/login`, `POST /auth/pin`, `POST /auth/logout`, `GET /auth/me` |
+| POS & catalog | `GET /outlets/:outletId/catalog`, `GET /cashier/stock`, `GET /outlets/:outletId/stock-locations` |
+| Orders & payments | `POST /outlets/:outletId/orders`, `GET/PUT /orders/:orderId`, `POST /orders/:orderId/cancel`, `POST /orders/:orderId/void`, `GET /orders/:orderId/receipt`, `POST /orders/:orderId/payments`, `GET/POST /payments/:paymentId`, `POST /webhooks/payments/:providerCode` |
+| Shifts & cash | `GET/POST /cashier/shifts`, `POST /cashier/shifts/:shiftId/close`, `GET /cashier/shift`, `POST /cashier/drawer-events`, `GET /cashier/transactions` |
+| Kitchen display | `GET /kds/tickets`, `GET /kds/tickets/:ticketId`, `PATCH /kds/tickets/:ticketId/status`, `PATCH /kds/tickets/:ticketId/items/:ticketItemId/status` |
+| Procurement | `GET /procurement/inventory-items`, `/procurement/suppliers`, `/procurement/purchase-orders`, `/procurement/goods-receipts` (CRUD, submit, approve, reject, receive, post) |
+| Stocktake | `GET/POST /admin/stocktakes`, `GET /admin/stocktakes/:stocktakeId`, `PUT /admin/stocktakes/:stocktakeId/items/:itemId`, `POST /admin/stocktakes/:stocktakeId/cancel` |
+| Admin | `/admin/dashboard`, `/admin/sales`, `/admin/shifts`, `/admin/expenses`, `/admin/inventory`, `/admin/inventory/ledger`, `/admin/menus`, `/admin/admins`, `/admin/cashiers` |
 
 ## Project map
 

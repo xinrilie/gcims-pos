@@ -10,7 +10,7 @@
 ## Reporting a vulnerability
 
 Please report suspected vulnerabilities privately through
-[GitHub Security Advisories](https://github.com/xinrilie/iqbal-pedo/security/advisories)
+[GitHub Security Advisories](https://github.com/xinrilie/gcims-pos/security/advisories)
 on this repository instead of opening a public issue. You should receive an
 initial response within a few days.
 
