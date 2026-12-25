@@ -26,7 +26,7 @@
     "@fastify/jwt": "10.2.9",
     "@fastify/rate-limit": "^10.2.1",
     "bcryptjs": "^2.4.3",
-    "dotenv": "^16.4.7",
+    "dotenv": "^18.0.10",
     "fastify": "^5.12.9",
     "sql.js": "^1.17.0",
     "zod": "4.6.7"
